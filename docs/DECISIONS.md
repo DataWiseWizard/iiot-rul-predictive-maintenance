@@ -270,9 +270,9 @@ Rules
 - The official test set remains unused.
 - If no D16 model passes, D15 fallback applies. The fallback model is the lowest mean-cost model among the combined D14 + D16 OOF candidates, with ties handled as in D14.
 
-D16 result: windowed models (FD001 validation)
+## D16 result: windowed models (FD001 validation)
 Date: 2026-12-06
-Status: Run completed. Official test set not touched.
+Status: Run completed. Official test set not touched at that point.
 
 The D16 pre-registered window contract was run: W = 30, 17 contract features plus normalized_age and padding mask, capped RUL target unscaled, pinball tau = 0.35, nested config selection, unchanged cost and tail gates.
 
@@ -284,17 +284,71 @@ Result (validation, mean over seeds 0-4)
 | gru_window_tuned | 32.9098 | 3.1459 | 0.046 | 111.4417 | no |
 
 Combined D14 + D16 outcome
-Only mlp_window_tuned passed the active gates:
-- cost gate: mean cost <= 30
-- tail gate: share of cuts with late error > 20 <= 0.05
-
-Winner: mlp_window_tuned.
-D15 fallback was not triggered.
+Only mlp_window_tuned passed the active gates (cost <= 30, tail share <= 0.05).
+Winner: mlp_window_tuned. D15 fallback was not triggered.
 
 Notes
-- The stability gate remains reported-only. The MLP seed std was 2.0176, but this was not used for pass/fail.
+- The stability gate remains reported-only. MLP seed std 2.0176 was not used for pass/fail.
 - CNN failed cost and tail. GRU passed tail but failed cost.
 - CNN and GRU had much higher NASA per engine than MLP, indicating extreme late-error sensitivity despite more moderate tail shares.
 - The five validation seeds reuse the same 100 engines, so seed std is shared-cut noise, not independent engine sampling.
 - These are random-cut validation results and are not directly comparable to published official-test FD001 numbers.
-- The official test set remains unused. A final refit and one-test evaluation protocol must be pre-registered before Stage 4.
+
+
+## D17: Final refit and the one official FD001 test evaluation
+Date: 2026-12-06
+Status: Pre-registered. Run pending. Committed before the test set is read.
+
+Carried-forward model
+mlp_window_tuned, the D16 winner and the only model passing the active validation gates. No other model family is refit or tested. CNN, GRU and all D14 tabular models are not evaluated on the test set.
+
+Why a new decision is needed
+D16 produced fold-specific configs, not one deployable model. The official test needs a single model fitted on all 100 training engines. The refit rule must be fixed before the test set is read.
+
+Final config selection
+- Data: all 100 training engines of train_FD001.
+- Inner 3-fold GroupKFold by engine.
+- Inner cut seeds 100, 101, 102.
+- Grid: the D16 MLP grid only, unchanged: hidden (64) dropout 0.2; hidden (128) dropout 0.3; hidden (64, 32) dropout 0.3.
+- Selection metric: lowest mean asymmetric linear cost at ratio 3.
+- Implementation: the same select_config_for_fold used in D16.
+
+Final epoch selection
+- D16 early-stopping protocol, unchanged: deterministic 80% fit / 20% stop engine split with seed 999, max epochs 30, patience 6, stop metric mean cost at ratio 3 on one random cut per stop engine (cut seed 999).
+- The best epoch count from that holdout is then used to refit on all 100 training engines.
+- Torch seed 0 for both stages, as in D16.
+
+Scaling and age
+StandardScaler and age_denom are fitted on all 100 training engines only, at the final refit. No test statistics are used at any point.
+
+Unchanged window contract
+W = 30 trailing cycles, 17 contract features scaled, normalized_age, padding mask, left zero padding, target capped RUL unscaled, pinball tau = 0.35, predictions clipped to [0, 125].
+
+Test protocol
+- One prediction per test engine at its last observed cycle (D6).
+- Truth from data/raw/RUL_FD001.txt. Row order is taken to correspond to unit id order 1..100, per the dataset readme. The loader asserts that unit ids are exactly 1..N and that the row count matches.
+- Primary truth: min(true RUL, 125) (D7 option B).
+- Secondary truth, always reported: raw true RUL (D7 option A).
+- Sanity check printed, not used for any decision: mean of (last observed cycle + true RUL) against the mean training lifetime.
+
+Reported test metrics
+Mean asymmetric linear cost at ratio 3; tail share at L = 20; NASA per engine (D4 convention, late divisor 10, early divisor 13); MAE; RMSE; late fraction; mean late error.
+Confidence intervals: engine bootstrap, 2000 draws, seed 0, 95% percentile CI, resampling test engines with replacement. Reported for both primary and secondary truth.
+
+Descriptive gate comparison only
+The validation ceilings (cost <= 30, tail <= 0.05) are printed next to the test numbers for readability. They are validation policy values. They are not applied to the test set as a pass/fail selection, and no action is taken on them.
+
+One-use rule
+The test set is read once. scripts/run_final_test.py refuses to run if reports/final_test/test_predictions.parquet already exists, and refuses to run if any guarded file is uncommitted. There is no --allow-dirty override for this script.
+After the test numbers are seen: no tuning, no config change, no gate relaxation, no second test run, no model swap. If the test result is worse than validation, it is reported as is.
+
+Known limitation, stated up front
+The final config is selected on all 100 training engines, so it may differ from the per-fold configs that produced the D16 validation estimate. The test evaluates the same procedure, not an identical fitted object. This is expected and is not a defect, but the two numbers are not a like-for-like replication.
+
+Artifacts
+- reports/final_test/final_config.json
+- reports/final_test/test_predictions.parquet
+- reports/final_test/test_metrics.csv
+
+Not part of D17
+Error analysis, SHAP with physical-direction checks, and the uncertainty band are Stage 4 work that follows this run and do not alter the model. C3 (make check on a fresh clone, locally and in CI) remains unverified and is tracked separately.
