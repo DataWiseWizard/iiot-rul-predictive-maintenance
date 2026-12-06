@@ -352,3 +352,44 @@ Artifacts
 
 Not part of D17
 Error analysis, SHAP with physical-direction checks, and the uncertainty band are Stage 4 work that follows this run and do not alter the model. C3 (make check on a fresh clone, locally and in CI) remains unverified and is tracked separately.
+
+D17 result: the one official FD001 test evaluation
+Date: 2026-12-06
+Status: Run completed. Test set spent. Lock artifact reports/final_test/test_predictions.parquet exists.
+
+Run identity
+git commit 794a5c063c7909026387719a6de5bda5feda1fb5; gates sha256 ea86dd2bde66415093dcce9e0ed7ec97c070de41f0f468e3f7b96e36a3b8ba7d; contract sha256 4a10f6035dc5437deb0f122eaf136d1029ea70b331d9a4562135f2f20068432c; torch 2.11.0+cu128, CUDA available.
+
+Final model
+mlp_window_tuned, config hidden (64, 32) dropout 0.3, selected on all 100 training engines by inner 3-fold GroupKFold, inner cut seeds 100-102, mean cost at ratio 3 (inner cost 21.3328; the other two configs scored 23.3828 and 22.0453). Epoch count from the 80/20 holdout: 3. Refit on all 100 training engines for 3 epochs. age_denom 362.0.
+
+Test result (100 engines, one cut at last observed cycle, engine bootstrap 2000 draws seed 0, 95% percentile CI)
+Primary truth min(true RUL, 125):
+| metric | point | CI low | CI high |
+|---|---:|---:|---:|
+| cost ratio 3 | 17.4156 | 14.2292 | 20.8282 |
+| tail share L=20 | 0.030 | 0.000 | 0.070 |
+| NASA per engine | 3.9265 | 2.5589 | 5.5555 |
+| MAE | 13.2570 | 11.2355 | 15.4356 |
+| RMSE | 17.2012 | 14.4594 | 19.8650 |
+| late fraction | 0.200 | 0.130 | 0.280 |
+| mean late error | 10.3966 | 6.7124 | 14.3608 |
+
+Secondary truth raw true RUL: cost 18.4856, MAE 14.3270, RMSE 19.0933, NASA per engine 5.0606. Tail share, late fraction and mean late error are unchanged from primary.
+
+Consistency checks (all passed)
+1. D6 alignment: train mean lifetime 206.31 vs test last cycle + true RUL mean 206.48.
+2. Cost rebuilt from late fraction and mean late error equals the reported cost to six decimals.
+3. Raw minus capped offset is exactly 1.070000 for both cost and MAE, and exactly 0 for tail share, late fraction and mean late error, as required by clipping predictions at 125.
+
+Findings and caveats, to be carried into the README
+- Cost CI upper bound 20.8282 is entirely below the 30 validation ceiling.
+- Tail share passes on the point estimate only. Its CI upper bound 0.070 exceeds the 0.05 ceiling. Only 3 of 100 test engines produce the tail metric, so the estimate is fragile.
+- The model is conservative by construction: 80% of test predictions are early. Mean early absolute error 13.972 (derived from MAE, late fraction and mean late error, not a separate run). 64.2% of total cost comes from early predictions and 35.8% from late ones. This follows from pinball tau 0.35, the 3:1 late penalty and early stopping at epoch 3.
+- Test numbers are not comparable to the random-cut validation numbers, and capped-truth numbers are not comparable to published FD001 results. Any literature comparison must use raw truth and a cited, convention-matched source.
+
+Rules honoured
+No tuning, config change, gate relaxation, model swap or second evaluation after the test numbers were seen. The descriptive comparison to the validation ceilings triggered no action.
+
+Known gap
+The fitted weights and scaler were not saved by scripts/run_final_test.py. Serving requires a deterministic refit and an explicit reproduction check. This is handled by a separate pre-registered decision, not by re-running the evaluation.
