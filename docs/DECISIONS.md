@@ -269,3 +269,32 @@ Rules
 - No other window lengths, losses, target transforms, or feature sets are run under D16.
 - The official test set remains unused.
 - If no D16 model passes, D15 fallback applies. The fallback model is the lowest mean-cost model among the combined D14 + D16 OOF candidates, with ties handled as in D14.
+
+D16 result: windowed models (FD001 validation)
+Date: 2026-12-06
+Status: Run completed. Official test set not touched.
+
+The D16 pre-registered window contract was run: W = 30, 17 contract features plus normalized_age and padding mask, capped RUL target unscaled, pinball tau = 0.35, nested config selection, unchanged cost and tail gates.
+
+Result (validation, mean over seeds 0-4)
+| model | mean cost | seed std | tail share | NASA / engine | passes |
+|---|---:|---:|---:|---:|---|
+| mlp_window_tuned | 18.8218 | 2.0176 | 0.028 | 10.9460 | yes |
+| cnn_window_tuned | 32.3986 | 4.6969 | 0.058 | 83.7879 | no |
+| gru_window_tuned | 32.9098 | 3.1459 | 0.046 | 111.4417 | no |
+
+Combined D14 + D16 outcome
+Only mlp_window_tuned passed the active gates:
+- cost gate: mean cost <= 30
+- tail gate: share of cuts with late error > 20 <= 0.05
+
+Winner: mlp_window_tuned.
+D15 fallback was not triggered.
+
+Notes
+- The stability gate remains reported-only. The MLP seed std was 2.0176, but this was not used for pass/fail.
+- CNN failed cost and tail. GRU passed tail but failed cost.
+- CNN and GRU had much higher NASA per engine than MLP, indicating extreme late-error sensitivity despite more moderate tail shares.
+- The five validation seeds reuse the same 100 engines, so seed std is shared-cut noise, not independent engine sampling.
+- These are random-cut validation results and are not directly comparable to published official-test FD001 numbers.
+- The official test set remains unused. A final refit and one-test evaluation protocol must be pre-registered before Stage 4.

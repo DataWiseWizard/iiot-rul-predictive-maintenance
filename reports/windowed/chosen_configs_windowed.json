@@ -1,0 +1,583 @@
+[
+  {
+    "model": "mlp_window_tuned",
+    "fold": 0,
+    "best_config": {
+      "hidden": [
+        64
+      ],
+      "dropout": 0.2
+    },
+    "inner_cost": 21.645633598112088,
+    "best_epoch_from_holdout": 8,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": [
+            64
+          ],
+          "dropout": 0.2
+        },
+        "cost": 21.645633598112088
+      },
+      {
+        "config": {
+          "hidden": [
+            128
+          ],
+          "dropout": 0.3
+        },
+        "cost": 22.313360173251667
+      },
+      {
+        "config": {
+          "hidden": [
+            64,
+            32
+          ],
+          "dropout": 0.3
+        },
+        "cost": 23.70838320051503
+      }
+    ]
+  },
+  {
+    "model": "cnn_window_tuned",
+    "fold": 0,
+    "best_config": {
+      "channels": 16,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "inner_cost": 33.43171794658297,
+    "best_epoch_from_holdout": 6,
+    "all_inner_scores": [
+      {
+        "config": {
+          "channels": 16,
+          "kernel": 3,
+          "dropout": 0.2
+        },
+        "cost": 33.43171794658297
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 3,
+          "dropout": 0.3
+        },
+        "cost": 34.05193368344791
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 5,
+          "dropout": 0.3
+        },
+        "cost": 34.02780112045858
+      }
+    ]
+  },
+  {
+    "model": "gru_window_tuned",
+    "fold": 0,
+    "best_config": {
+      "hidden": 64,
+      "layers": 1,
+      "dropout": 0.3
+    },
+    "inner_cost": 26.946430183355094,
+    "best_epoch_from_holdout": 30,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": 32,
+          "layers": 1,
+          "dropout": 0.2
+        },
+        "cost": 39.7451399605121
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.3
+        },
+        "cost": 26.946430183355094
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.3
+        },
+        "cost": 42.45832448309076
+      }
+    ]
+  },
+  {
+    "model": "mlp_window_tuned",
+    "fold": 1,
+    "best_config": {
+      "hidden": [
+        128
+      ],
+      "dropout": 0.3
+    },
+    "inner_cost": 25.684047944714052,
+    "best_epoch_from_holdout": 3,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": [
+            64
+          ],
+          "dropout": 0.2
+        },
+        "cost": 29.314142926956663
+      },
+      {
+        "config": {
+          "hidden": [
+            128
+          ],
+          "dropout": 0.3
+        },
+        "cost": 25.684047944714052
+      },
+      {
+        "config": {
+          "hidden": [
+            64,
+            32
+          ],
+          "dropout": 0.3
+        },
+        "cost": 30.98037440201722
+      }
+    ]
+  },
+  {
+    "model": "cnn_window_tuned",
+    "fold": 1,
+    "best_config": {
+      "channels": 16,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "inner_cost": 37.14028467090306,
+    "best_epoch_from_holdout": 8,
+    "all_inner_scores": [
+      {
+        "config": {
+          "channels": 16,
+          "kernel": 3,
+          "dropout": 0.2
+        },
+        "cost": 37.14028467090306
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 3,
+          "dropout": 0.3
+        },
+        "cost": 37.27036336469061
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 5,
+          "dropout": 0.3
+        },
+        "cost": 37.395544677529394
+      }
+    ]
+  },
+  {
+    "model": "gru_window_tuned",
+    "fold": 1,
+    "best_config": {
+      "hidden": 64,
+      "layers": 1,
+      "dropout": 0.3
+    },
+    "inner_cost": 39.95884747333864,
+    "best_epoch_from_holdout": 23,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": 32,
+          "layers": 1,
+          "dropout": 0.2
+        },
+        "cost": 43.365219722936786
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.3
+        },
+        "cost": 39.95884747333864
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.3
+        },
+        "cost": 53.527353885695305
+      }
+    ]
+  },
+  {
+    "model": "mlp_window_tuned",
+    "fold": 2,
+    "best_config": {
+      "hidden": [
+        64,
+        32
+      ],
+      "dropout": 0.3
+    },
+    "inner_cost": 22.786902840207674,
+    "best_epoch_from_holdout": 20,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": [
+            64
+          ],
+          "dropout": 0.2
+        },
+        "cost": 25.29726917968592
+      },
+      {
+        "config": {
+          "hidden": [
+            128
+          ],
+          "dropout": 0.3
+        },
+        "cost": 24.968979304257207
+      },
+      {
+        "config": {
+          "hidden": [
+            64,
+            32
+          ],
+          "dropout": 0.3
+        },
+        "cost": 22.786902840207674
+      }
+    ]
+  },
+  {
+    "model": "cnn_window_tuned",
+    "fold": 2,
+    "best_config": {
+      "channels": 16,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "inner_cost": 32.6884303803533,
+    "best_epoch_from_holdout": 6,
+    "all_inner_scores": [
+      {
+        "config": {
+          "channels": 16,
+          "kernel": 3,
+          "dropout": 0.2
+        },
+        "cost": 32.6884303803533
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 3,
+          "dropout": 0.3
+        },
+        "cost": 33.50945144553997
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 5,
+          "dropout": 0.3
+        },
+        "cost": 34.79349880861534
+      }
+    ]
+  },
+  {
+    "model": "gru_window_tuned",
+    "fold": 2,
+    "best_config": {
+      "hidden": 32,
+      "layers": 1,
+      "dropout": 0.2
+    },
+    "inner_cost": 49.75136127612303,
+    "best_epoch_from_holdout": 30,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": 32,
+          "layers": 1,
+          "dropout": 0.2
+        },
+        "cost": 49.75136127612303
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.3
+        },
+        "cost": 50.562105186078405
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.3
+        },
+        "cost": 53.380370959710305
+      }
+    ]
+  },
+  {
+    "model": "mlp_window_tuned",
+    "fold": 3,
+    "best_config": {
+      "hidden": [
+        128
+      ],
+      "dropout": 0.3
+    },
+    "inner_cost": 21.22141200177614,
+    "best_epoch_from_holdout": 30,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": [
+            64
+          ],
+          "dropout": 0.2
+        },
+        "cost": 21.869582522279593
+      },
+      {
+        "config": {
+          "hidden": [
+            128
+          ],
+          "dropout": 0.3
+        },
+        "cost": 21.22141200177614
+      },
+      {
+        "config": {
+          "hidden": [
+            64,
+            32
+          ],
+          "dropout": 0.3
+        },
+        "cost": 21.67675448837594
+      }
+    ]
+  },
+  {
+    "model": "cnn_window_tuned",
+    "fold": 3,
+    "best_config": {
+      "channels": 16,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "inner_cost": 37.241887845733416,
+    "best_epoch_from_holdout": 4,
+    "all_inner_scores": [
+      {
+        "config": {
+          "channels": 16,
+          "kernel": 3,
+          "dropout": 0.2
+        },
+        "cost": 37.241887845733416
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 3,
+          "dropout": 0.3
+        },
+        "cost": 37.5980756475262
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 5,
+          "dropout": 0.3
+        },
+        "cost": 37.42286813357239
+      }
+    ]
+  },
+  {
+    "model": "gru_window_tuned",
+    "fold": 3,
+    "best_config": {
+      "hidden": 64,
+      "layers": 1,
+      "dropout": 0.3
+    },
+    "inner_cost": 39.37345032978375,
+    "best_epoch_from_holdout": 4,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": 32,
+          "layers": 1,
+          "dropout": 0.2
+        },
+        "cost": 49.67813943163735
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.3
+        },
+        "cost": 39.37345032978375
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.3
+        },
+        "cost": 53.578561564871464
+      }
+    ]
+  },
+  {
+    "model": "mlp_window_tuned",
+    "fold": 4,
+    "best_config": {
+      "hidden": [
+        64
+      ],
+      "dropout": 0.2
+    },
+    "inner_cost": 22.01136927545807,
+    "best_epoch_from_holdout": 5,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": [
+            64
+          ],
+          "dropout": 0.2
+        },
+        "cost": 22.01136927545807
+      },
+      {
+        "config": {
+          "hidden": [
+            128
+          ],
+          "dropout": 0.3
+        },
+        "cost": 22.643082975812938
+      },
+      {
+        "config": {
+          "hidden": [
+            64,
+            32
+          ],
+          "dropout": 0.3
+        },
+        "cost": 22.07050722050644
+      }
+    ]
+  },
+  {
+    "model": "cnn_window_tuned",
+    "fold": 4,
+    "best_config": {
+      "channels": 16,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "inner_cost": 36.27812891313644,
+    "best_epoch_from_holdout": 8,
+    "all_inner_scores": [
+      {
+        "config": {
+          "channels": 16,
+          "kernel": 3,
+          "dropout": 0.2
+        },
+        "cost": 36.27812891313644
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 3,
+          "dropout": 0.3
+        },
+        "cost": 36.927686018406426
+      },
+      {
+        "config": {
+          "channels": 32,
+          "kernel": 5,
+          "dropout": 0.3
+        },
+        "cost": 37.159082481664136
+      }
+    ]
+  },
+  {
+    "model": "gru_window_tuned",
+    "fold": 4,
+    "best_config": {
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.3
+    },
+    "inner_cost": 33.00628743589811,
+    "best_epoch_from_holdout": 4,
+    "all_inner_scores": [
+      {
+        "config": {
+          "hidden": 32,
+          "layers": 1,
+          "dropout": 0.2
+        },
+        "cost": 49.43860500181125
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.3
+        },
+        "cost": 49.89044464098649
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.3
+        },
+        "cost": 33.00628743589811
+      }
+    ]
+  }
+]

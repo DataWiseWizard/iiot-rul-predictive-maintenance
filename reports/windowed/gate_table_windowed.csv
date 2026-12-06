@@ -1,0 +1,4 @@
+model,mean_cost,std_cost,tail_share,nasa_per_engine,n_seeds,pass_cost,pass_tail,pass_stability,passes
+mlp_window_tuned,18.821834831714632,2.0175561528410055,0.028000000000000004,10.946024545686953,5,True,True,True,True
+cnn_window_tuned,32.39861957168579,4.69685788181037,0.057999999999999996,83.78785820696727,5,False,False,False,False
+gru_window_tuned,32.909761394500734,3.145881865218324,0.046,111.44173200296613,5,False,True,False,False
