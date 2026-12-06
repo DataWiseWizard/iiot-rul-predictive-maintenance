@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 
 from rul_pm.evaluation.bootstrap import paired_bootstrap
-from rul_pm.evaluation.cost import TAIL_L, asymmetric_cost, tail_share
+from rul_pm.evaluation.cost import asymmetric_cost, tail_share
 from rul_pm.evaluation.metrics import nasa_score
 
 REFERENCE_MODEL = "ridge"

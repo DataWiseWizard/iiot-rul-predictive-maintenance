@@ -191,7 +191,7 @@ def main() -> None:
 
         if winner is None:
             fallback = combined_table.iloc[0]["model"]
-            print(f"winner: None")
+            print("winner: None")
             print(f"D15 fallback model (lowest mean cost): {fallback}")
         else:
             print(f"winner: {winner}")

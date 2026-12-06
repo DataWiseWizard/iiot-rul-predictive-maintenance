@@ -32,17 +32,22 @@ for (model, seed), t in oof.groupby(["model", "seed"]):
 frames = []
 for seed in sorted(oof["seed"].unique()):
     r = oof[(oof.seed == seed) & (oof.model == "ridge_raw")].set_index(["unit", "cycle"])
-    l = oof[(oof.seed == seed) & (oof.model == "lgbm_raw")].set_index(["unit", "cycle"]).loc[r.index]
+    lg = (
+        oof[(oof.seed == seed) & (oof.model == "lgbm_raw")]
+        .set_index(["unit", "cycle"])
+        .loc[r.index]
+    )
     c_r = row_nasa(r["rul"].to_numpy(), r["pred"].to_numpy())
-    c_l = row_nasa(l["rul"].to_numpy(), l["pred"].to_numpy())
+    c_l = row_nasa(lg["rul"].to_numpy(), lg["pred"].to_numpy())
     frames.append(pd.DataFrame({
         "seed": seed,
         "unit": r.index.get_level_values("unit"),
         "rul": r["rul"].to_numpy(),
         "pred_ridge": r["pred"].to_numpy(),
-        "pred_lgbm": l["pred"].to_numpy(),
+        "pred_lgbm": lg["pred"].to_numpy(),
         "extra": c_l - c_r,
     }))
+
 cuts = pd.concat(frames, ignore_index=True)
 cuts["lgbm_late"] = cuts.pred_lgbm >= cuts.rul
 cuts["ridge_bias"] = cuts.pred_ridge - cuts.rul
@@ -52,7 +57,8 @@ cuts["lgbm_bias"] = cuts.pred_lgbm - cuts.rul
 top = pd.concat([g.nlargest(TOP_K, "extra") for _, g in cuts.groupby("seed")])
 print("Top 10 LightGBM-loss cuts per seed (unit:extra NASA):")
 for seed, g in top.groupby("seed"):
-    print(f"  seed {seed}: " + ", ".join(f"{u}:{e:.0f}" for u, e in zip(g.unit, g.extra)))
+    pairs = ", ".join(f"{u}:{e:.0f}" for u, e in zip(g.unit, g.extra, strict=True))
+    print(f"  seed {seed}: " + pairs)
 
 # 2. Units that appear in the top K across several seeds
 count = top.groupby("unit")["seed"].nunique().sort_values(ascending=False)
@@ -69,6 +75,7 @@ by_unit = cuts.groupby("unit").agg(
 ).sort_values("extra_sum", ascending=False)
 print(f"\nTotal extra NASA over all seeds: {by_unit.extra_sum.sum():.1f}")
 pos = by_unit.extra_sum.clip(lower=0)
-print(f"Share of positive extra from top {TOP_K} units: {pos.nlargest(TOP_K).sum() / pos.sum():.2f}")
+share = pos.nlargest(TOP_K).sum() / pos.sum()
+print(f"Share of positive extra from top {TOP_K} units: {share:.2f}")
 print("\nPer-unit summary, top 10 by extra NASA (bias = predicted minus true RUL):")
 print(by_unit.head(TOP_K).round(2).to_string())

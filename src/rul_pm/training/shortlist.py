@@ -61,7 +61,7 @@ def make_lgbm_q(num_leaves, min_child_samples):
 
 
 _ridge_t = tuned({f"ridge_a{a:g}": make_ridge(a) for a in RIDGE_ALPHAS})
-_enet_t = tuned({f"enet_a{a:g}_l{l:g}": make_enet(a, l) for a, l in ENET_GRID})
+_enet_t = tuned({f"enet_a{a:g}_l{l1:g}": make_enet(a, l1) for a, l1 in ENET_GRID})
 _et_t = tuned({f"et_leaf{m}_mf{f:g}": make_et(m, f) for m, f in ET_GRID})
 _lgbm_t = tuned({f"lgbmq_nl{n}_mc{c}": make_lgbm_q(n, c) for n, c in LGBM_GRID})
 

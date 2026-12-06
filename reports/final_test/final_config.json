@@ -1,0 +1,62 @@
+{
+  "decision": "D17",
+  "model": "mlp_window_tuned",
+  "git_commit": "794a5c063c7909026387719a6de5bda5feda1fb5",
+  "gates_sha256": "ea86dd2bde66415093dcce9e0ed7ec97c070de41f0f468e3f7b96e36a3b8ba7d",
+  "contract_sha256": "4a10f6035dc5437deb0f122eaf136d1029ea70b331d9a4562135f2f20068432c",
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "n_features": 17,
+  "window": 30,
+  "tau": 0.35,
+  "fit_seed": 0,
+  "best_config": {
+    "hidden": [
+      64,
+      32
+    ],
+    "dropout": 0.3
+  },
+  "inner_cost": 21.332817583479343,
+  "all_inner_scores": [
+    {
+      "config": {
+        "hidden": [
+          64
+        ],
+        "dropout": 0.2
+      },
+      "cost": 23.382827567024783
+    },
+    {
+      "config": {
+        "hidden": [
+          128
+        ],
+        "dropout": 0.3
+      },
+      "cost": 22.045272228103457
+    },
+    {
+      "config": {
+        "hidden": [
+          64,
+          32
+        ],
+        "dropout": 0.3
+      },
+      "cost": 21.332817583479343
+    }
+  ],
+  "best_epoch_from_holdout": 3,
+  "age_denom": 362.0,
+  "n_train_engines": 100,
+  "n_test_engines": 100,
+  "train_mean_lifetime": 206.31,
+  "test_implied_mean_lifetime": 206.48,
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 0,
+    "unit": "engine"
+  }
+}

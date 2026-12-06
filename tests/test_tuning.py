@@ -13,8 +13,11 @@ def _fleet(n_units=20, life=200):
 
 def test_tuned_picks_lower_cost_candidate_and_caches_per_training_set():
     df = _fleet()
-    oracle = lambda tr, va: va["rul"].to_numpy()
-    late = lambda tr, va: va["rul"].to_numpy() + 20.0
+    def oracle(tr, va):
+        return va["rul"].to_numpy()
+
+    def late(tr, va):
+        return va["rul"].to_numpy() + 20.0
     t = tuned({"late": late, "oracle": oracle})
     cuts = sample_cuts(df, 0)
     preds = t(df, cuts)

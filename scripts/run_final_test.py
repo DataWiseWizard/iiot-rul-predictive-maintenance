@@ -201,8 +201,10 @@ def main() -> None:
 
     p = table[table["truth"] == "capped_125"].set_index("metric")["point"]
     print("=== descriptive comparison to the validation ceilings (no action taken) ===")
-    print(f"cost {p['cost_r3']:.4f} vs ceiling {COST_CEILING} -> {p['cost_r3'] <= COST_CEILING}")
-    print(f"tail {p['tail_share']:.4f} vs ceiling {TAIL_CEILING} -> {p['tail_share'] <= TAIL_CEILING}")
+    cost_ok = p["cost_r3"] <= COST_CEILING
+    tail_ok = p["tail_share"] <= TAIL_CEILING
+    print(f"cost {p['cost_r3']:.4f} vs ceiling {COST_CEILING} -> {cost_ok}")
+    print(f"tail {p['tail_share']:.4f} vs ceiling {TAIL_CEILING} -> {tail_ok}")
     print()
 
     print(f"pred range: {cuts['pred'].min():.2f} to {cuts['pred'].max():.2f}")

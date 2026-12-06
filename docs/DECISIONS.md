@@ -353,7 +353,7 @@ Artifacts
 Not part of D17
 Error analysis, SHAP with physical-direction checks, and the uncertainty band are Stage 4 work that follows this run and do not alter the model. C3 (make check on a fresh clone, locally and in CI) remains unverified and is tracked separately.
 
-D17 result: the one official FD001 test evaluation
+## D17 result: the one official FD001 test evaluation
 Date: 2026-12-06
 Status: Run completed. Test set spent. Lock artifact reports/final_test/test_predictions.parquet exists.
 

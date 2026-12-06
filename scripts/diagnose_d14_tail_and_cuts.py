@@ -119,7 +119,9 @@ def main() -> None:
                 "pass_cost": mean_cost <= COST_CEILING,
                 "pass_tail": tail <= TAIL_CEILING,
                 "late_fraction": float(t["late"].mean()),
-                "mean_late_error": float(t.loc[t["late"], "d"].mean()) if t["late"].any() else np.nan,
+                "mean_late_error": (
+                    float(t.loc[t["late"], "d"].mean()) if t["late"].any() else np.nan
+                ),
                 "p95_d": q95(t["d"]),
                 "p95_abs_d": q95(t["abs_d"]),
                 "share_abs_gt_20": float((t["abs_d"] > TAIL_L).mean()),

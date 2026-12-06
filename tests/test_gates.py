@@ -2,7 +2,10 @@ import pandas as pd
 import pytest
 
 from rul_pm.evaluation.gates import (
-    evaluate_gates, ratio_sensitivity, select_winner, summarize,
+    evaluate_gates,
+    ratio_sensitivity,
+    select_winner,
+    summarize,
 )
 
 

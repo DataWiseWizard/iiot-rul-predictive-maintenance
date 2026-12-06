@@ -12,14 +12,15 @@ import json
 import subprocess
 from pathlib import Path
 
-import pandas as pd
-
 from rul_pm.data.labels import add_rul
 from rul_pm.data.loader import load_raw
 from rul_pm.evaluation.bootstrap import oof_predictions
 from rul_pm.evaluation.cost import TAIL_L
 from rul_pm.evaluation.gates import (
-    RATIO_DEFAULT, evaluate_gates, ratio_sensitivity, select_winner,
+    RATIO_DEFAULT,
+    evaluate_gates,
+    ratio_sensitivity,
+    select_winner,
 )
 from rul_pm.training.shortlist import SHORTLIST, TUNED
 
