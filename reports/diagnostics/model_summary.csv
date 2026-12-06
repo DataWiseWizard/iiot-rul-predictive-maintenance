@@ -1,0 +1,7 @@
+model,n_cuts,mean_cost_r3,tail_share_d14,tail_count,pass_cost,pass_tail,late_fraction,mean_late_error,p95_d,p95_abs_d,share_abs_gt_20,share_early_large,pred_min,pred_max
+lgbm_quantile_tuned,500,29.7093,0.136,68,True,False,0.406,17.578,35.133,44.3866,0.286,0.15,7.2785,125.0
+extra_trees_tuned,500,33.3657,0.188,94,False,False,0.526,17.3085,38.3921,42.1868,0.274,0.086,10.5157,124.4539
+blend_tuned,500,35.9529,0.202,101,False,False,0.552,17.8564,38.2257,41.5005,0.324,0.122,6.303,124.7269
+ridge_tuned,500,40.2089,0.258,129,False,False,0.562,19.6198,38.5878,42.677,0.41,0.152,0.0,125.0
+ridge,500,40.2089,0.258,129,False,False,0.562,19.6199,38.5878,42.6771,0.41,0.152,0.0,125.0
+elastic_net_tuned,500,40.2224,0.258,129,False,False,0.562,19.6289,38.6685,42.6791,0.41,0.152,0.0,125.0
