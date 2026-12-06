@@ -173,3 +173,99 @@ Lowering the LightGBM quantile alpha to reduce tail share would amount to tuning
 
 ### Post-hoc items now on record
 C2 (written after D12), the switch of primary metric to linear cost (D14), and this revision (D15).
+D16: Windowed model contract and grids (FD001)
+Date: 2026-12-06
+Status: Pre-registered; run pending.
+
+Applies under D15. Cost gate (mean cost <= 30) and tail gate (share of cuts with late error > 20 <= 0.05) are unchanged. The stability gate remains reported-only. The official test set is not touched.
+
+Why windowed models
+D14 tabular models failed the tail gate. Diagnostics on the saved D14 OOF predictions showed that late-tail errors are concentrated in the mid-life region, especially true capped RUL roughly 20 to 100. Tabular snapshot models can miss early degradation slope. Windowed models can use recent temporal context.
+
+Window length
+W = 30 trailing cycles.
+Diagnostic basis: only 5.2% of D14 validation cuts had cycle < 30, and 13.6% had cycle < 60. A 30-cycle window captures short-to-medium degradation trend without making padding dominant.
+No other window sizes are run under D16. Any other window requires a new decision.
+
+Input contract
+For each cut at cycle t, the input is the last min(W, t) rows of that engine, ordered old to new, padded on the left to W.
+
+Features per time step:
+1. The 17 contract features, transformed by a StandardScaler fitted only on the training rows used for that training stage.
+2. normalized_age = cycle / age_denom.
+3. padding_mask = 1 for real time steps, 0 for padded time steps.
+
+Input tensor shape: (batch, W, C), where C = 17 + 2 = 19.
+For CNN the tensor is transposed to (batch, C, W).
+For GRU, padded time steps are ignored using sequence lengths. The mask channel is retained for tensor consistency.
+
+Age denominator
+For any training stage using a training frame T, age_denom is the maximum cycle in the rows used to fit the scaler.
+- Inner config selection: scaler and age_denom are fitted on the inner training fit subset.
+- Final outer-fold refit: scaler and age_denom are fitted on the full outer training fold.
+- Final official test, if reached: scaler and age_denom are fitted on all training engines.
+No validation or test statistics are used for scaling or age normalization.
+
+Padding
+Missing history is left-padded with zeros in the scaled feature space. normalized_age is zero for padded steps. padding_mask is zero for padded steps.
+This is acceptable because only a small fraction of cuts require padding at W = 30, and the mask/lengths prevent models from treating padded steps as real history.
+
+Target
+Train and score on capped RUL: rul = min(raw RUL, 125).
+The target is not scaled.
+Predictions are clipped to [0, 125] before scoring.
+
+Loss
+Fixed pinball loss with tau = 0.35 for all windowed models.
+This is a quantile-style loss chosen for continuity with lgbm_quantile_tuned and to reduce late overprediction. It is not tuned in D16.
+
+Optimizer and training
+- AdamW
+- learning rate 1e-3
+- weight decay 1e-4
+- batch size 128
+- max epochs 30
+- early stopping patience 6
+- deterministic torch seed 0 for each training stage
+- CUDA/CPU chosen automatically
+
+Early stopping
+For each training stage, training engines are split deterministically into 80% fit engines and 20% stop engines using seed 999.
+The stop engines are not used for gradient updates. One random cut per stop engine is generated with seed 999, and mean asymmetric linear cost at ratio 3 is used for early stopping.
+For final outer-fold models, the best epoch count from the holdout stage is used, then the model is refit on the full outer training fold for that many epochs.
+
+Nested config selection
+Config selection is nested inside each outer fold.
+For each outer training fold:
+- inner 3-fold GroupKFold by engine on the outer training engines
+- inner cut seeds 100, 101, 102
+- each candidate config is trained on the inner training side and evaluated on the inner validation cuts
+- selected config = lowest mean asymmetric linear cost at ratio 3
+Then the chosen config is refit on the full outer training fold and used to predict the outer validation cuts for seeds 0-4.
+
+Model grids
+mlp_window_tuned:
+- hidden (64), dropout 0.2
+- hidden (128), dropout 0.3
+- hidden (64, 32), dropout 0.3
+
+cnn_window_tuned:
+- channels 16, kernel 3, dropout 0.2
+- channels 32, kernel 3, dropout 0.3
+- channels 32, kernel 5, dropout 0.3
+
+gru_window_tuned:
+- hidden 32, layers 1, dropout 0.2
+- hidden 64, layers 1, dropout 0.3
+- hidden 64, layers 2, dropout 0.3
+
+Output artifacts
+- reports/windowed/oof_windowed.parquet
+- reports/windowed/gate_table_windowed.csv
+- reports/windowed/chosen_configs_windowed.json
+- reports/windowed/combined_with_d14.csv, if the D14 OOF file exists
+
+Rules
+- No other window lengths, losses, target transforms, or feature sets are run under D16.
+- The official test set remains unused.
+- If no D16 model passes, D15 fallback applies. The fallback model is the lowest mean-cost model among the combined D14 + D16 OOF candidates, with ties handled as in D14.
