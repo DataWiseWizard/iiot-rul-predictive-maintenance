@@ -35,7 +35,7 @@ def make_df() -> pd.DataFrame:
 
 def test_train_windows_shape() -> None:
     df = make_df()
-    scaler = StandardScaler().fit(df[FEATURES])
+    scaler = StandardScaler().fit(df[FEATURES].to_numpy(dtype=float))
 
     X, y, lengths = build_train_windows(
         df,
@@ -57,7 +57,7 @@ def test_train_windows_shape() -> None:
 
 def test_cut_windows_shape() -> None:
     df = make_df()
-    scaler = StandardScaler().fit(df[FEATURES])
+    scaler = StandardScaler().fit(df[FEATURES].to_numpy(dtype=float))
 
     cuts = df.groupby("unit", as_index=False).tail(1)
 
